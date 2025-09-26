@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Diary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="professional">
+    <div class="app-container">
+        <header class="header">
+            <h1>📖 My Digital Diary</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search entries...">
+                <button class="theme-toggle" onclick="toggleThemeMenu()">Themes ▼</button>
+                <div class="theme-menu" id="themeMenu">
+                    <button onclick="setTheme('professional')">Professional</button>
+                    <button onclick="setTheme('warm')">Warm Neutral</button>
+                    <button onclick="setTheme('dark')">Dark Mode</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <button class="add-entry-btn" onclick="openEditor(null)">+ New Entry</button>
+            <div class="streak-info">Streak: <span id="streakCounter">0</span> days</div>
+
+            <div class="entries-container" id="entriesContainer">
+                <!-- Entries rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Editor Overlay -->
+    <div class="editor-overlay" id="editorOverlay">
+        <div class="editor-modal">
+            <div class="editor-header">
+                <h2 id="editorTitle">New Entry</h2>
+                <button class="close-btn" onclick="closeEditor()">&times;</button>
+            </div>
+            <form class="editor-form" onsubmit="saveEntry(event)">
+                <input type="text" id="entryTitle" placeholder="Entry Title" required>
+                <textarea id="entryText" placeholder="Your thoughts here... What happened today? How do you feel?" required></textarea>
+                <input type="file" id="entryPhoto" accept="image/*" style="display: none;">
+                <label for="entryPhoto" class="photo-upload">📸 Add Photo</label>
+                <div class="mood-selector">
+                    <label>Mood:</label>
+                    <select id="moodSelect">
+                        <option value="">Select Mood</option>
+                        <option value="😊">😊 Happy</option>
+                        <option value="😢">😢 Sad</option>
+                        <option value="😃">😃 Excited</option>
+                        <option value="😌">😌 Calm</option>
+                        <option value="😟">😟 Anxious</option>
+                    </select>
+                </div>
+                <div class="sticker-bar">
+                    <button type="button" onclick="addSticker('✨')">✨</button>
+                    <button type="button" onclick="addSticker('📖')">📖</button>
+                    <button type="button" onclick="addSticker('🖋️')">🖋️</button>
+                    <button type="button" onclick="addSticker('💌')">💌</button>
+                    <button type="button" onclick="addSticker('🌟')">🌟</button>
+                    <button type="button" onclick="addSticker('❤️')">❤️</button>
+                </div>
+                <div class="editor-actions">
+                    <button type="button" onclick="closeEditor()">Cancel</button>
+                    <button type="submit">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Full Note View Overlay -->
+    <div class="full-note-overlay" id="fullNoteOverlay">
+        <div class="full-note-modal">
+            <div class="editor-header">
+                <h2 id="fullNoteTitle"></h2>
+                <button class="close-btn" onclick="closeFullNote()">&times;</button>
+            </div>
+            <div class="full-note-content">
+                <p id="fullNoteText"></p>
+                <img id="fullNotePhoto" src="" alt="" style="display:none;" />
+                <div id="fullNoteMood" style="font-size: 24px; margin-top: 8px;"></div>
+                <div id="fullNoteDate" style="font-size: 12px; opacity:0.7; margin-top:4px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
